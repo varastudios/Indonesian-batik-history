@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
 import { ActiveSection } from '../types/batik';
+import { buildCleanUrl } from '../utils/router';
 
 interface NavbarProps {
   activeSection: ActiveSection;
@@ -25,7 +26,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleNav = (id: ActiveSection) => {
+  const handleNav = (e: React.MouseEvent, id: ActiveSection) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
     onNavigate(id);
     setMobileOpen(false);
   };
@@ -34,13 +39,13 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 border-b border-[#D8CBB8]/80 bg-[#FBF8F3]/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-5 py-3.5 sm:px-8">
         {/* Zone 1: Single-line Brand Wordmark */}
-        <button
-          type="button"
-          onClick={() => handleNav('home')}
-          className="cursor-pointer font-serif text-2xl font-semibold tracking-tight text-[#2A1D19] whitespace-nowrap shrink-0 transition-opacity hover:opacity-80"
+        <a
+          href={buildCleanUrl('home')}
+          onClick={(e) => handleNav(e, 'home')}
+          className="font-serif text-2xl font-semibold tracking-tight text-[#2A1D19] whitespace-nowrap shrink-0 transition-opacity hover:opacity-80"
         >
           Pusaka Batik
-        </button>
+        </a>
 
         {/* Zone 2: 5 concise single-line text navigation links */}
         <nav
@@ -50,11 +55,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           {PRIMARY_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
-              <button
+              <a
                 key={link.id}
-                type="button"
-                onClick={() => handleNav(link.id)}
-                className={`relative cursor-pointer py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                href={buildCleanUrl(link.id)}
+                onClick={(e) => handleNav(e, link.id)}
+                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
                   isActive
                     ? 'text-[#2A1D19]'
                     : 'text-[#6E5A54] hover:text-[#2A1D19]'
@@ -67,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -115,18 +120,18 @@ export const Navbar: React.FC<NavbarProps> = ({
               { id: 'saved' as ActiveSection, label: `Saved (${savedCount})` },
               { id: 'about' as ActiveSection, label: 'About Archive' }
             ].map((item) => (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => handleNav(item.id)}
-                className={`cursor-pointer rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${
+                href={buildCleanUrl(item.id)}
+                onClick={(e) => handleNav(e, item.id)}
+                className={`rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${
                   activeSection === item.id
                     ? 'bg-[#EFE5D8] text-[#2A1D19]'
                     : 'text-[#6E5A54] hover:bg-[#F5EFE6]'
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             ))}
           </div>
         </div>
@@ -172,11 +177,17 @@ export const SubNavRail: React.FC<SubNavRailProps> = ({
           if (tab.id === 'compare' && compareCount > 0) suffix = ` (${compareCount})`;
 
           return (
-            <button
+            <a
               key={tab.id}
-              type="button"
-              onClick={() => onNavigate(tab.id)}
-              className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+              href={buildCleanUrl(tab.id)}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
+                onNavigate(tab.id);
+              }}
+              className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                 isActive
                   ? 'bg-[#2A1D19] text-[#FBF8F3]'
                   : 'text-[#6E5A54] hover:bg-[#EAE0D2]/80 hover:text-[#2A1D19]'
@@ -184,7 +195,7 @@ export const SubNavRail: React.FC<SubNavRailProps> = ({
             >
               {tab.label}
               {suffix && <span className="tabular-nums opacity-85">{suffix}</span>}
-            </button>
+            </a>
           );
         })}
       </div>

@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-ivory: #FBF8F3;
+  --color-cream: #F5EFE6;
+  --color-champagne: #EAE0D2;
+  --color-blush: #F5E2E6;
+  --color-rose-dust: #9E5D68;
+  --color-rose-soft: #D49BA4;
+  --color-gold-muted: #A67E46;
+  --color-sogan: #2A1D19;
+  --color-sogan-soft: #4F3A33;
+  --color-taupe: #6E5A54;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FBF8F3;
+    color: #2A1D19;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9E5D68;
+    outline-offset: 2px;
+  }
+}
+
+/* Compositor-only botanical & shimmer animations */
+@keyframes botanicalSway {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2.2deg) translate3d(3px, -2px, 0);
+  }
+}
+
+@keyframes botanicalSwayReverse {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-2.4deg) translate3d(-3px, 2px, 0);
+  }
+}
+
+@keyframes pinkGlitter {
+  0%, 100% {
+    opacity: 0.12;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes softFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-botanical-sway {
+  animation: botanicalSway 8s ease-in-out infinite;
+  transform-origin: top left;
+}
+
+.animate-botanical-sway-reverse {
+  animation: botanicalSwayReverse 9.5s ease-in-out infinite;
+  transform-origin: top right;
+}
+
+.animate-pink-glitter {
+  animation: pinkGlitter 3.6s ease-in-out infinite;
+}
+
+.animate-soft-float {
+  animation: softFloat 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-botanical-sway,
+  .animate-botanical-sway-reverse,
+  .animate-pink-glitter,
+  .animate-soft-float {
+    animation: none !important;
+  }
+}

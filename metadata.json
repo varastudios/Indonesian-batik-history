@@ -1,0 +1,6 @@
+{
+  "name": "Pusaka Batik — Indonesian Batik Heritage & Botanical Archive",
+  "description": "A digital cultural museum, encyclopedia, and visual discovery platform dedicated to traditional and contemporary Indonesian batik heritage, motifs, regional origins, and craftsmanship.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
